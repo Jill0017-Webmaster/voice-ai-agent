@@ -1,4 +1,4 @@
-# 20-Minute Review Prep: Q&A & Demo Script
+# Architecture & Design Q&A
 
 ## 15 Likely Review Questions & Short Answers
 
@@ -32,13 +32,3 @@
     If two cancellations happen concurrently, each transaction locks and promotes a different waitlisted customer without blocking or double-promoting.
 15. **How did you test everything?**
     `tests/test_rules.py` tests deterministic rules in isolation, and `scripts/run_cases.py` / `tests/test_cases.py` run all 8 required scenarios end-to-end against real Postgres, MongoDB, FAISS, and Groq.
-
----
-
-## 3-Minute Demo Video Script
-
-- **0:00–0:30 (Problem & Architecture):** Show `README.md` and `docs/flow.md`. Explain the scenario (10 visits, 3 technicians, 4 waitlisted) and why Calling -> Detail (RAG) -> Decision share one LangGraph state across Postgres + MongoDB.
-- **0:30–1:15 (Database & Seed):** Run `docker compose up -d && python scripts/seed.py`. Show 10 bookings (09-11 & 11-13 full, 14-16 & 16-18 have 1 spare each).
-- **1:15–2:15 (Interactive Call Simulation):** Run `python scripts/chat.py --visit-id 1`. Press `1` (confirmed), then type `Actually, I will not be home` (confirmed removed), then `14-16` (rescheduled + `09-11` backfilled from waiting list).
-- **2:15–2:45 (All 8 Test Cases & Pytest):** Run `python scripts/run_cases.py` and `python -m pytest -v`, showing 8/8 PASS.
-- **2:45–3:00 (LangSmith & Wrap-up):** Show the 2 LangSmith traces (1 success, 1 real `0.001s` timeout handled cleanly by human handoff).

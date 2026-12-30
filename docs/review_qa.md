@@ -1,4 +1,4 @@
-# 20-Minute Review Prep: Q&A, Demo Script, Email Draft & Final Checklist
+# 20-Minute Review Prep: Q&A & Demo Script
 
 ## 15 Likely Review Questions & Short Answers
 
@@ -42,45 +42,3 @@
 - **1:15–2:15 (Interactive Call Simulation):** Run `python scripts/chat.py --visit-id 1`. Press `1` (confirmed), then type `Actually, I will not be home` (confirmed removed), then `14-16` (rescheduled + `09-11` backfilled from waiting list).
 - **2:15–2:45 (All 8 Test Cases & Pytest):** Run `python scripts/run_cases.py` and `python -m pytest -v`, showing 8/8 PASS.
 - **2:45–3:00 (LangSmith & Wrap-up):** Show the 2 LangSmith traces (1 success, 1 real `0.001s` timeout handled cleanly by human handoff).
-
----
-
-## Email Draft to Team Shramii
-
-**Subject:** Re: Voice AI Agent Intern Assignment — Jill Tailor
-
-Hi Team Shramii,
-
-Please find my completed **Voice AI Agent** intern assignment below:
-
-- **GitHub Repository:** `<INSERT_REPO_URL>`
-- **3-Minute Demo Video:** `<INSERT_VIDEO_URL>`
-- **LangSmith Successful Trace:** https://aws.smith.langchain.com/public/734c0364-9542-42f6-b0f4-a99f7c5ac982/r
-- **LangSmith Timeout/Failure Trace (Human Handoff):** https://aws.smith.langchain.com/public/8e8b02cd-b581-4d26-9861-e8a1a2066acb/r
-
-### Included in the Repository
-- **Flow Diagram:** `docs/flow.md` (Mermaid flowchart of Calling, Detail + RAG, Decision, and Human Handoff)
-- **Integration Design:** `docs/integration.md` (1-page architecture covering APIs, webhooks, DBs, retries, idempotency, failure handling)
-- **Test Results & DB Queries:** `docs/results.md` (all 8 test cases passing + Postgres & MongoDB queries)
-- **10 Mixed Hindi/English JSONL Examples:** `data/training.jsonl`
-- **One-Command Runner & Tests:** `python scripts/run_cases.py` and `python -m pytest -v`
-
-Thank you for the opportunity—I look forward to walking through every component in the 20-minute review!
-
-Best regards,  
-**Jill Tailor**
-
----
-
-## Final Checklist (Against Prompt Requirements)
-- [x] LangGraph single graph with shared typed state, conditional routing, and human handoff (`app/graph.py`, `app/state.py`)
-- [x] Calling, Detail (with Pydantic structured output), and Decision agents (`app/agents/`)
-- [x] Plain Python rules for safety (EN/HI/Hinglish), opt-out, and key presses (`app/rules.py`)
-- [x] Multilingual local RAG over FAQ + Price List (`app/rag/faq.md`, `prices.md`, `retriever.py`)
-- [x] PostgreSQL + MongoDB via `docker-compose.yml` with `UNIQUE (technician_id, visit_date, slot)` and transactional conflict handling
-- [x] Mock data seeded: 10 bookings (3, 3, 2, 2), 3 technicians, 4 waiting list (`scripts/seed.py`)
-- [x] All 8 test cases + automated `pytest` suite (`scripts/run_cases.py`, `tests/`)
-- [x] 10 JSONL examples (`data/training.jsonl`)
-- [x] Mermaid flow diagram, 1-page integration design, results table, review Q&A (`docs/`)
-- [x] Reproducible LangSmith success + timeout-failure trace script (`scripts/trace_demo.py`)
-- [x] *Assignment PDF cross-check*: Verified against `Shramii - AI-ML Interns Assignment (2).pdf` (all 3 pages, 4 tasks, 2 DBs, 8 test cases, 10 JSONL, and all submission items match 100%).

@@ -57,7 +57,7 @@ A LangGraph-based multi-agent text-simulation system that confirms tomorrow's ap
 - Flow diagram: `docs/flow.md`
 - Integration design: `docs/integration.md`
 - Test results & DB queries: `docs/results.md`
-- Review Q&A, demo script, email & checklist: `docs/review_qa.md`
+- Review Q&A & demo script: `docs/review_qa.md`
 - Mixed HI/EN JSONL examples: `data/training.jsonl`
 
 ## Project Structure
